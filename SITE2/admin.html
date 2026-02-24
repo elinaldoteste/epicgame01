@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Administração - LOJAEL</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-header">
+            <h2>LOJA<span>EL</span></h2>
+            <span class="admin-badge">Admin</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="pedidos">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Pedidos</span>
+                <span class="badge" id="pedidos-badge">12</span>
+            </a>
+            <a href="#" class="nav-item" data-section="produtos">
+                <i class="fas fa-box"></i>
+                <span>Produtos</span>
+            </a>
+            <a href="#" class="nav-item" data-section="clientes">
+                <i class="fas fa-users"></i>
+                <span>Clientes</span>
+            </a>
+            <a href="#" class="nav-item" data-section="categorias">
+                <i class="fas fa-tags"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="#" class="nav-item" data-section="relatorios">
+                <i class="fas fa-chart-bar"></i>
+                <span>Relatórios</span>
+            </a>
+            <a href="#" class="nav-item" data-section="configuracoes">
+                <i class="fas fa-cog"></i>
+                <span>Configurações</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-arrow-left"></i>
+                <span>Voltar à Loja</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Top Bar -->
+        <header class="admin-topbar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Buscar no admin...">
+            </div>
+            <div class="topbar-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="admin-user">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Administrador</span>
+                        <span class="user-role">Gerente</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <div class="admin-content">
+            <!-- Dashboard Section -->
+            <section class="admin-section active" id="dashboard">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p>Bem-vindo ao painel de administração</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #ff6b6b;">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="total-pedidos">156</span>
+                            <span class="stat-label">Pedidos este mês</span>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>12%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #4ecdc4;">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="faturamento">R$ 24.580</span>
+                            <span class="stat-label">Faturamento</span>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>8%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #45b7d1;">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="total-produtos">89</span>
+                            <span class="stat-label">Produtos</span>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>5%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #96ceb4;">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="total-clientes">342</span>
+                            <span class="stat-label">Clientes</span>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>15%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Vendas dos últimos 7 dias</h3>
+                        </div>
+                        <div class="chart-body">
+                            <div class="simple-chart">
+                                <div class="chart-bar" style="height: 60%;" data-value="R$ 2.450"></div>
+                                <div class="chart-bar" style="height: 80%;" data-value="R$ 3.200"></div>
+                                <div class="chart-bar" style="height: 45%;" data-value="R$ 1.800"></div>
+                                <div class="chart-bar" style="height: 90%;" data-value="R$ 3.600"></div>
+                                <div class="chart-bar" style="height: 70%;" data-value="R$ 2.800"></div>
+                                <div class="chart-bar" style="height: 55%;" data-value="R$ 2.200"></div>
+                                <div class="chart-bar" style="height: 85%;" data-value="R$ 3.400"></div>
+                            </div>
+                            <div class="chart-labels">
+                                <span>Seg</span>
+                                <span>Ter</span>
+                                <span>Qua</span>
+                                <span>Qui</span>
+                                <span>Sex</span>
+                                <span>Sáb</span>
+                                <span>Dom</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Pedidos por Status</h3>
+                        </div>
+                        <div class="chart-body">
+                            <div class="status-chart">
+                                <div class="status-item">
+                                    <div class="status-info">
+                                        <span class="status-dot" style="background: #4ecdc4;"></span>
+                                        <span>Concluídos</span>
+                                    </div>
+                                    <span class="status-count">89</span>
+                                    <div class="status-bar">
+                                        <div class="status-fill" style="width: 65%; background: #4ecdc4;"></div>
+                                    </div>
+                                </div>
+                                <div class="status-item">
+                                    <div class="status-info">
+                                        <span class="status-dot" style="background: #45b7d1;"></span>
+                                        <span>Em processamento</span>
+                                    </div>
+                                    <span class="status-count">42</span>
+                                    <div class="status-bar">
+                                        <div class="status-fill" style="width: 30%; background: #45b7d1;"></div>
+                                    </div>
+                                </div>
+                                <div class="status-item">
+                                    <div class="status-info">
+                                        <span class="status-dot" style="background: #ffe66d;"></span>
+                                        <span>Pendentes</span>
+                                    </div>
+                                    <span class="status-count">18</span>
+                                    <div class="status-bar">
+                                        <div class="status-fill" style="width: 15%; background: #ffe66d;"></div>
+                                    </div>
+                                </div>
+                                <div class="status-item">
+                                    <div class="status-info">
+                                        <span class="status-dot" style="background: #ff6b6b;"></span>
+                                        <span>Cancelados</span>
+                                    </div>
+                                    <span class="status-count">7</span>
+                                    <div class="status-bar">
+                                        <div class="status-fill" style="width: 5%; background: #ff6b6b;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="recent-orders">
+                    <div class="table-card">
+                        <div class="table-header">
+                            <h3>Pedidos Recentes</h3>
+                            <button class="btn-secondary" onclick="showSection('pedidos')">Ver Todos</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Cliente</th>
+                                    <th>Data</th>
+                                    <th>Valor</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-orders-body">
+                                <tr>
+                                    <td>#1024</td>
+                                    <td>Maria Santos</td>
+                                    <td>21/02/2026</td>
+                                    <td>R$ 289,90</td>
+                                    <td><span class="status-badge completed">Concluído</span></td>
+                                    <td><button class="btn-icon"><i class="fas fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>#1023</td>
+                                    <td>João Silva</td>
+                                    <td>21/02/2026</td>
+                                    <td>R$ 159,90</td>
+                                    <td><span class="status-badge processing">Processando</span></td>
+                                    <td><button class="btn-icon"><i class="fas fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>#1022</td>
+                                    <td>Ana Costa</td>
+                                    <td>20/02/2026</td>
+                                    <td>R$ 429,90</td>
+                                    <td><span class="status-badge pending">Pendente</span></td>
+                                    <td><button class="btn-icon"><i class="fas fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>#1021</td>
+                                    <td>Pedro Oliveira</td>
+                                    <td>20/02/2026</td>
+                                    <td>R$ 89,90</td>
+                                    <td><span class="status-badge completed">Concluído</span></td>
+                                    <td><button class="btn-icon"><i class="fas fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>#1020</td>
+                                    <td>Carla Rodrigues</td>
+                                    <td>19/02/2026</td>
+                                    <td>R$ 199,90</td>
+                                    <td><span class="status-badge cancelled">Cancelado</span></td>
+                                    <td><button class="btn-icon"><i class="fas fa-eye"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pedidos Section -->
+            <section class="admin-section" id="pedidos">
+                <div class="section-header">
+                    <h1>Pedidos</h1>
+                    <p>Gerencie todos os pedidos da loja</p>
+                </div>
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <input type="text" placeholder="Buscar pedido..." class="search-input">
+                    </div>
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option value="">Todos os status</option>
+                            <option value="completed">Concluído</option>
+                            <option value="processing">Processando</option>
+                            <option value="pending">Pendente</option>
+                            <option value="cancelled">Cancelado</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <input type="date" class="filter-input">
+                    </div>
+                    <button class="btn-primary"><i class="fas fa-filter"></i> Filtrar</button>
+                </div>
+                <div class="table-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Cliente</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pedidos-body">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                    <span class="page-info">Página 1 de 3</span>
+                    <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </section>
+
+            <!-- Produtos Section -->
+            <section class="admin-section" id="produtos">
+                <div class="section-header">
+                    <h1>Produtos</h1>
+                    <p>Gerencie os produtos da loja</p>
+                    <button class="btn-primary" onclick="openModal('produtoModal')">
+                        <i class="fas fa-plus"></i> Novo Produto
+                    </button>
+                </div>
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <input type="text" placeholder="Buscar produto..." class="search-input">
+                    </div>
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option value="">Todas categorias</option>
+                            <option value="feminino">Feminino</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="acessorios">Acessórios</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary"><i class="fas fa-search"></i> Buscar</button>
+                </div>
+                <div class="products-grid" id="produtos-grid">
+                    <!-- Grid de produtos via JS -->
+                </div>
+            </section>
+
+            <!-- Clientes Section -->
+            <section class="admin-section" id="clientes">
+                <div class="section-header">
+                    <h1>Clientes</h1>
+                    <p>Gerencie os clientes cadastrados</p>
+                </div>
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <input type="text" placeholder="Buscar cliente..." class="search-input">
+                    </div>
+                    <button class="btn-primary"><i class="fas fa-search"></i> Buscar</button>
+                </div>
+                <div class="table-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Email</th>
+                                <th>Telefone</th>
+                                <th>Total Compras</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientes-body">
+                            <tr>
+                                <td>#001</td>
+                                <td>Maria Santos</td>
+                                <td>maria@email.com</td>
+                                <td>(11) 99999-9999</td>
+                                <td>R$ 1.250,00</td>
+                                <td>
+                                    <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#002</td>
+                                <td>João Silva</td>
+                                <td>joao@email.com</td>
+                                <td>(11) 98888-8888</td>
+                                <td>R$ 890,00</td>
+                                <td>
+                                    <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Categorias Section -->
+            <section class="admin-section" id="categorias">
+                <div class="section-header">
+                    <h1>Categorias</h1>
+                    <p>Gerencie as categorias de produtos</p>
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i> Nova Categoria
+                    </button>
+                </div>
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <div class="category-image">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <div class="category-info">
+                            <h4>Feminino</h4>
+                            <span>45 produtos</span>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                            <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-image">
+                            <i class="fas fa-male"></i>
+                        </div>
+                        <div class="category-info">
+                            <h4>Masculino</h4>
+                            <span>32 produtos</span>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                            <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-image">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <div class="category-info">
+                            <h4>Acessórios</h4>
+                            <span>12 produtos</span>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                            <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Relatórios Section -->
+            <section class="admin-section" id="relatorios">
+                <div class="section-header">
+                    <h1>Relatórios</h1>
+                    <p>Visualize relatórios detalhados</p>
+                </div>
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Vendas</h3>
+                        <p>Relatório de vendas por período</p>
+                        <button class="btn-secondary">Gerar Relatório</button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Clientes</h3>
+                        <p>Relatório de novos clientes</p>
+                        <button class="btn-secondary">Gerar Relatório</button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <h3>Estoque</h3>
+                        <p>Relatório de produtos em estoque</p>
+                        <button class="btn-secondary">Gerar Relatório</button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <h3>Comissões</h3>
+                        <p>Relatório de comissões</p>
+                        <button class="btn-secondary">Gerar Relatório</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configurações Section -->
+            <section class="admin-section" id="configuracoes">
+                <div class="section-header">
+                    <h1>Configurações</h1>
+                    <p>Configure o painel de administração</p>
+                </div>
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3>Informações da Loja</h3>
+                        <div class="form-group">
+                            <label>Nome da Loja</label>
+                            <input type="text" value="LOJAEL" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Email de Contato</label>
+                            <input type="email" value="contato@lojael.com.br" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone</label>
+                            <input type="tel" value="(11) 4000-0000" class="form-input">
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>Configurações de Pedidos</h3>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span> Aceitar novos pedidos</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span> Enviar email de confirmação</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox">
+                                <span> Modo manutenção</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button class="btn-primary">Salvar Configurações</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal" id="produtoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Novo Produto</h2>
+                <button class="modal-close" onclick="closeModal('produtoModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nome do Produto</label>
+                    <input type="text" class="form-input" placeholder="Digite o nome">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Preço</label>
+                        <input type="number" class="form-input" placeholder="0,00">
+                    </div>
+                    <div class="form-group">
+                        <label>Estoque</label>
+                        <input type="number" class="form-input" placeholder="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select class="form-input">
+                        <option value="">Selecione...</option>
+                        <option value="feminino">Feminino</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="acessorios">Acessórios</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea class="form-input" rows="4" placeholder="Descrição do produto"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('produtoModal')">Cancelar</button>
+                <button class="btn-primary">Salvar Produto</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
