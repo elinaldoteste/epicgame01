@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Logins Epic Games</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #33b5fe;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #2a2a2f;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: #18181c;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #2a2a2f;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #33b5fe;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #a1a1a1;
+            margin-top: 5px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-refresh {
+            background-color: #33b5fe;
+            color: #000000;
+        }
+
+        .btn-refresh:hover {
+            background-color: #2b99d8;
+        }
+
+        .btn-clear {
+            background-color: #e53935;
+            color: #ffffff;
+        }
+
+        .btn-clear:hover {
+            background-color: #c62828;
+        }
+
+        .logins-table {
+            width: 100%;
+            background-color: #18181c;
+            border-radius: 12px;
+            border: 1px solid #2a2a2f;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #2a2a2f;
+        }
+
+        th {
+            background-color: #202024;
+            font-weight: 600;
+            font-size: 14px;
+            color: #a1a1a1;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #202024;
+        }
+
+        .email-cell {
+            color: #33b5fe;
+            font-weight: 500;
+        }
+
+        .senha-cell {
+            color: #ff9800;
+            font-family: monospace;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #a1a1a1;
+        }
+
+        .back-link {
+            color: #33b5fe;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .btn-delete {
+            padding: 6px 12px;
+            background-color: #e53935;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover {
+            background-color: #c62828;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Voltar para página de login</a>
+        
+        <div class="header">
+            <h1>📊 Painel de Logins</h1>
+            <div>
+                <button class="btn btn-refresh" onclick="carregarLogins()">Atualizar</button>
+                <button class="btn btn-clear" onclick="limparLogins()">Limpar Tudo</button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalLogins">0</div>
+                <div class="stat-label">Total de Logins</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="loginsHoje">0</div>
+                <div class="stat-label">Logins Hoje</div>
+            </div>
+        </div>
+
+        <div class="logins-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Email</th>
+                        <th>Senha</th>
+                        <th>Data/Hora</th>
+                        <th>User Agent</th>
+                        <th>Ação</th>
+                        </tr>
+                </thead>
+                <tbody id="loginsBody">
+                    <tr>
+                        <td colspan="6" class="empty-message">Nenhum login salvo ainda...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Função para carregar e exibir os logins do servidor
+        async function carregarLogins() {
+            try {
+                const response = await fetch('/api/logins');
+                const result = await response.json();
+                const logins = result.logins || [];
+                
+                const tbody = document.getElementById('loginsBody');
+                const totalLogins = document.getElementById('totalLogins');
+                const loginsHoje = document.getElementById('loginsHoje');
+                
+                // Atualizar total
+                totalLogins.textContent = logins.length;
+                
+                // Calcular logins de hoje
+                const hoje = new Date().toISOString().split('T')[0];
+                const loginsDeHoje = logins.filter(l => l.data.startsWith(hoje)).length;
+                loginsHoje.textContent = loginsDeHoje;
+                
+                if (logins.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="empty-message">Nenhum login salvo ainda...</td></tr>';
+                    return;
+                }
+                
+                // Inverter para mostrar os mais recentes primeiro
+                const loginsInvertidos = [...logins].reverse();
+                
+                tbody.innerHTML = loginsInvertidos.map((login, index) => `
+                    <tr>
+                        <td>${logins.length - index}</td>
+                        <td class="email-cell">${escapeHtml(login.email)}</td>
+                        <td>${escapeHtml(login.senha || '')}</td>
+                        <td>${formatarData(login.data)}</td>
+                        <td style="font-size: 12px; color: #a1a1a1; max-width: 300px; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(login.userAgent)}</td>
+                        <td><button class="btn-delete" onclick="excluirLogin(${login.id})">Excluir</button></td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+                console.error('Erro ao carregar logins:', err);
+            }
+        }
+        
+        // Função para excluir um login específico
+        async function excluirLogin(id) {
+            try {
+                await fetch(`/api/logins/${id}`, { method: 'DELETE' });
+                carregarLogins();
+            } catch (err) {
+                console.error('Erro ao excluir login:', err);
+            }
+        }
+        
+        // Função para limpar todos os logins
+        async function limparLogins() {
+            try {
+                await fetch('/api/logins', { method: 'DELETE' });
+                carregarLogins();
+            } catch (err) {
+                console.error('Erro ao limpar logins:', err);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+/* Importando fonte Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #121212;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* Container principal */
+.login-card {
+    background-color: #1e1e1e;
+    width: 100%;
+    max-width: 560.17px;
+    border-radius: 15px;
+    padding: 40px;
+    border: 1px solid #4e4d4d;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transform-origin: center center;
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+@media (min-width: 768px) {
+    .login-card {
+        transform: scale(1.1);
+    }
+}
+
+.login-card h1 {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    padding-bottom: 8px;
+    color: #ffffff;
+}
+
+/* Seções */
+.section-box {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.section-title, 
+.section-subtitle {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.section-subtitle {
+    color: #8a8a9a;
+    line-height: 1.6;
+    font-size: 13px;
+    padding-bottom: 8px;
+}
+
+.section-title {
+    font-weight: 600;
+    color: #e0e0e5;
+}
+
+/* Botões sociais */
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    background-color: #333;
+    border: none;
+    border-radius: 20px;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    margin-bottom: 15px;
+    transition: background 0.3s;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.social-btn:last-child {
+    margin-bottom: 0;
+}
+
+.social-btn:hover {
+    background-color: #444;
+}
+
+/* Ícones */
+.social-icon {
+    position: absolute;
+    left: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
+.social-icon svg {
+    width: 100%;
+    height: auto;
+}
+
+/* Cores dos ícones */
+.icon-ps { background: #003791; }
+.icon-ps svg { width: 24px; }
+
+.icon-xbox { background: #0f7a0f; }
+
+.icon-nintendo { background: #e3000b; }
+.icon-nintendo svg { width: 35px; }
+
+.icon-google { background: #eeeeee; }
+.icon-google svg { width: 18px; height: 18px; }
+
+.icon-steam { background: #1b2838; }
+.icon-steam svg { width: 20px; }
+
+.icon-disney { background: #113ccf; }
+.icon-disney svg { width: 20px; }
+
+.icon-apple { background: #ffffff; }
+
+.icon-facebook { background: #1877f2; }
+
+.icon-lego { background: #ffcf00; }
+.icon-lego svg { width: 20px; }
+
+.icon-autodesk { background: #ffffff; }
+.icon-autodesk svg { width: 20px; }
+
+/* Formulário */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 12px;
+    color: #8a8a9a;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-left: 4px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px;
+    background-color: #2a2a2a;
+    border: 1px solid #333;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+}
+
+.input-group input::placeholder {
+    color: #5a5a6a;
+}
+
+.input-group input:focus {
+    border-color: #33b5fe;
+}
+
+/* Botão Continuar */
+.btn-continue {
+    width: 100%;
+    padding: 16px;
+    background: #33b5fe;
+    color: #000000;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 8px;
+}
+
+.btn-continue:hover {
+    background: #4dc3ff;
+}
+ 
+.social-btn:focus-visible,
+.btn-continue:focus-visible {
+    outline: 2px solid #33b5fe;
+    outline-offset: 4px;
+
+}
+
+/* Links */
+.signup-text {
+    text-align: center;
+    font-size: 14px;
+    color: #8a8a9a;
+    padding: 8px 0;
+}
+
+.signup-text a {
+    color: #33b5fe;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.signup-text a:hover {
+    color: #4dc3ff;
+    text-decoration: underline;
+}
+
+/* Animações */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-card {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.section-box {
+    animation: fadeInUp 0.5s ease forwards;
+    animation-delay: 0.1s;
+    opacity: 0;
+}
+
+.section-box:nth-child(2) { animation-delay: 0.2s; }
+.section-box:nth-child(3) { animation-delay: 0.3s; }
+.section-box:nth-child(4) { animation-delay: 0.4s; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #1e1e1e; }
+::-webkit-scrollbar-thumb { background: #333340; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #444455; }
+
+/* Responsividade para celular */
+/* Ajustes para Celular (Mobile) */
+/* Ajustes para Celular (Mobile) */
+@media (max-width: 480px) {
+
+    /* O Card principal com profundidade e bordas arredondadas */
+    .login-card {
+        width: 90%; /* Não encosta nas bordas */
+        margin: 20px auto;
+        padding: 15px;
+        background-color: #202020; /* Fundo do card da Epic */
+        border: 1px solid #333; /* Borda fina para contorno */
+        border-radius: 8px; /* Bordas suaves como na foto */
+    }
+
+    /* Estilo dos Botões Sociais (Correção do Bug do PS) */
+    .social-btn {
+        background-color: #2a2a2a; /* Cinza médio */
+        color: #fff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        position: relative;
+        height: 52px; /* Altura confortável para o toque */
+        border-radius: 4px; /* Pontas suaves */
+        margin-bottom: 12px;
+        /* IMPORTANTE: Espaço fixo para o ícone não atropelar o texto */
+        padding-left: 60px; 
+        font-size: 14px; /* Fonte menor para não quebrar linha */
+        font-weight: 500;
+        transition: background 0.3s;
+    }
+
+    /* O Círculo do Ícone (Posicionamento idêntico à foto) */
+    .social-icon {
+        position: absolute;
+        left: 2px; /* Círculo encostado à esquerda */
+        width: 40px; /* Tamanho proporcional */
+        height: 40px;
+        border-radius: 50%; /* Faz o círculo perfeito */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* Centralização vertical dentro do botão */
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    /* Cores Específicas dos Círculos (Oficiais) */
+    .icon-ps { background-color: #00439c; }
+    .icon-xbox { background-color: #107c10; }
+    .icon-nintendo { background-color: #e60012; }
+
+    /* Garante que o SVG/Imagem do logo caiba no círculo */
+    .social-icon img, .social-icon svg {
+        width: 20px;
+        height: auto;
+    }
+
+    /* Botão Continuar (Azul Epic vibrante) */
+    .btn-continue {
+        background-color: #007bff; 
+        color: white;
+        border: none;
+        border-radius: 4px;
+        width: 100%;
+        height: 52px; /* Mesma altura dos botões sociais */
+        font-weight: bold;
+        text-transform: uppercase; /* Texto em caixa alta */
+        font-size: 14px;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+
+    /* Inputs (E-mail e Senha) com visual escuro */
+    input[type="email"], input[type="password"] {
+        background-color: #333333;
+        border: 1px solid #444444;
+        border-radius: 4px;
+        color: white;
+        padding: 15px;
+        width: 100%;
+        margin-top: 8px;
+        font-size: 16px;
+        box-sizing: border-box; /* Padding não quebra a largura */
+    }
+
+    input:focus {
+        border-color: #007bff; /* Brilha azul ao clicar */
+        outline: none;
+    }
+}
